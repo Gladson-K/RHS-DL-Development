@@ -53,7 +53,7 @@ def main() -> None:
     cache = load_cache(args.cache)
     loaders = build_loaders(cache, batch_size=args.batch_size)
 
-    payload = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    payload = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     arch = Architecture.from_dict(payload["arch"])
     rate_mean = float(payload["rate_mean"])
     rate_std = float(payload["rate_std"])
