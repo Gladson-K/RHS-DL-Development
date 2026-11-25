@@ -1,5 +1,9 @@
 # RHS-DL-Development
 
+## Description
+
+RHS adaptive-beamforming research framework with HaloBeamGNNNet and NAS tracks sharing physics/channel models.
+
 ## RHS Adaptive Beamforming — Deep Learning, HaloBeamGNNNet & NAS Research Framework
 
 This repository contains the unified development environment for **Reconfigurable Holographic Surface (RHS) adaptive beamforming using Deep Learning**, including the **HaloBeamGNNNet beamforming architecture** and the **NAS-based RHS Adaptive Beamforming architecture search framework**.
