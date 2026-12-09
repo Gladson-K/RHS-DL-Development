@@ -1,3 +1,6 @@
+import torch
+
+
 def test_gp_tensor_shapes(system_config):
 
     B = 2

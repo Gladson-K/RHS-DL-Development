@@ -1,0 +1,31 @@
+services:
+  console:
+    build: .
+    ports:
+      - "127.0.0.1:18106:8000"
+    environment:
+      REPO_ROOT: /repo
+    volumes:
+      - ..:/repo:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      REPO_ROOT: /repo
+    volumes:
+      - ..:/repo:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

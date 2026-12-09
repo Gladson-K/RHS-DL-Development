@@ -91,8 +91,9 @@ class RHSAdaptiveCell(ModelSpace):
                 label=label,
             )
         else:
-            # Fallback without NNI: use the first candidate (ComplexResidualBlock)
-            self.op = ComplexResidualBlock(dim)
+            # Fallback without NNI: use a dim-preserving primitive so the
+            # supernet's input/output feature contract stays consistent.
+            self.op = ResidualBlock(dim)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Apply the selected (or default) primitive.

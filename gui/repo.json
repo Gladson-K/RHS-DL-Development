@@ -1,0 +1,23 @@
+{
+  "name": "RHS-DL-Development",
+  "slug": "RHS-DL-Development",
+  "repo": "https://github.com/Gladson-K/RHS-DL-Development",
+  "tagline": "Remote heart sound deep-learning development",
+  "description": "Deep-learning recipes, NAS studies and evaluation scripts for remote heart sounds.",
+  "version": "0.1.0",
+  "stack": [
+    "Python",
+    "PyTorch",
+    "NAS"
+  ],
+  "safety": "Health research; not a medical device. Synthetic data only.",
+  "checks": [
+    "python -m pytest -q",
+    "python -m compileall -q scripts"
+  ],
+  "links": {
+    "Repository": "https://github.com/Gladson-K/RHS-DL-Development",
+    "README": "https://github.com/Gladson-K/RHS-DL-Development#readme"
+  },
+  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+}

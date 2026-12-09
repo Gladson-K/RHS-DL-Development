@@ -1,14 +1,23 @@
+import torch
+
+from rhs_beamform_nas.nas.search_space.model_space import (
+    RHSAdaptiveBeamformingModelSpace,
+)
+
+
 def test_rhs_search_space():
 
-    from rhs_beamforming.nas.search_space.model_space import (
-        RHSAdaptiveBeamformingModelSpace,
+    model = RHSAdaptiveBeamformingModelSpace(
+        input_dim=4,
+        config_dim=4,
+        Nr=2,
+        Nt=16,
+        hidden_dim=16,
+        depth=1,
+        predict_rate=False,
     )
 
-    model = RHSAdaptiveBeamformingModelSpace(
-        Nr=2,
-        Nx=16,
-        L=4,
-        RFno=1,
-    )
+    output = model(torch.randn(2, 4), torch.randn(2, 4))
 
     assert model is not None
+    assert {"M", "w"}.issubset(output.keys())

@@ -1,5 +1,8 @@
 import torch
 
+from rhs_beamforming.physics.beamforming import normalize_beamformer, power_constraint
+
+
 def test_beamformer_power_constraint():
 
     w = torch.randn(
@@ -14,12 +17,11 @@ def test_beamformer_power_constraint():
         power=1.0,
     )
 
-    power = (
-        w_normalized.abs() ** 2
-    ).sum()
+    assert power_constraint(w_normalized, power=1.0, atol=1e-4)
 
-    assert torch.isclose(
-        power,
-        torch.tensor(1.0),
+    per_vector_power = (w_normalized.abs() ** 2).sum(dim=-1)
+    assert torch.allclose(
+        per_vector_power,
+        torch.ones_like(per_vector_power),
         atol=1e-4,
     )
