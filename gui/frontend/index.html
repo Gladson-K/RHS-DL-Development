@@ -24,6 +24,7 @@
 
   <nav class="tabs" aria-label="Views">
     <button class="tab active" data-view="overview" type="button">Overview</button>
+    <button class="tab" data-view="usecases" type="button">Use cases</button>
     <button class="tab" data-view="docs" type="button">Docs</button>
     <button class="tab" data-view="files" type="button">Files</button>
     <button class="tab" data-view="search" type="button">Search</button>
@@ -46,6 +47,24 @@
           <p class="muted small">Commands are shown for humans; this console does not execute repository code.</p>
         </article>
       </div>
+    </section>
+
+    <section id="view-usecases" class="view">
+      <div class="split">
+        <article class="panel">
+          <h2>What this project is for</h2>
+          <ul id="use-case-list" class="use-list"></ul>
+        </article>
+        <article class="panel">
+          <h2>Models &amp; upstream repositories</h2>
+          <ul id="model-list" class="model-list"></ul>
+          <p class="muted small">External links open the upstream project or model page in a new tab.</p>
+        </article>
+      </div>
+      <article class="panel" style="margin-top: 1rem">
+        <h2>Quick start</h2>
+        <pre id="quick-start" class="doc-body compact">Run the command from the repository root.</pre>
+      </article>
     </section>
 
     <section id="view-docs" class="view">

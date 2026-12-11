@@ -51,12 +51,58 @@ function renderCards(meta, health) {
   }
 }
 
+function renderUseCases(meta) {
+  const useCases = meta.use_cases || [];
+  const useList = $("#use-case-list");
+  useList.replaceChildren();
+  if (!useCases.length) {
+    useList.append(el("li", { className: "muted", textContent: "No use cases documented yet." }));
+  }
+  for (const item of useCases) {
+    const li = el("li", { className: "use-item" });
+    if (typeof item === "string") {
+      li.textContent = item;
+    } else {
+      if (item.title) li.append(el("strong", { textContent: item.title }));
+      if (item.description) li.append(el("span", { textContent: item.description }));
+    }
+    useList.append(li);
+  }
+
+  const models = meta.models || [];
+  const modelList = $("#model-list");
+  modelList.replaceChildren();
+  if (!models.length) {
+    modelList.append(el("li", { className: "muted", textContent: "No model links configured." }));
+  }
+  for (const model of models) {
+    const li = el("li", { className: "model-item" });
+    const link = el("a", {
+      href: model.url,
+      target: "_blank",
+      rel: "noreferrer noopener",
+      textContent: model.name,
+    });
+    li.append(link);
+    if (model.license) li.append(el("span", { className: "chip", textContent: model.license }));
+    if (model.note) li.append(el("span", { className: "muted small", textContent: model.note }));
+    modelList.append(li);
+  }
+
+  const quickStart = meta.quick_start;
+  $("#quick-start").textContent = Array.isArray(quickStart)
+    ? quickStart.join("\n")
+    : quickStart || "No quick-start command documented.";
+}
+
 function renderOverview(meta) {
   $("#repo-name").textContent = `${meta.name} Console`;
   $("#repo-tagline").textContent = meta.tagline || "Local read-only dashboard";
   $("#repo-description").textContent = meta.description || "No description provided.";
   $("#footer-note").textContent = meta.footer || "Read-only local console · synthetic/demo data only";
   document.title = `${meta.name} Console`;
+  if (meta.accent) document.documentElement.style.setProperty("--project-accent", meta.accent);
+  renderUseCases(meta);
 
   const links = $("#repo-links");
   links.replaceChildren();
@@ -67,6 +113,7 @@ function renderOverview(meta) {
 
   const stack = $("#repo-stack");
   stack.replaceChildren();
+  if (meta.domain) stack.append(el("span", { className: "chip", textContent: meta.domain }));
   for (const item of meta.stack || []) stack.append(el("span", { className: "chip", textContent: item }));
 
   const notice = $("#repo-safety");

@@ -19,5 +19,14 @@
     "Repository": "https://github.com/Gladson-K/RHS-DL-Development",
     "README": "https://github.com/Gladson-K/RHS-DL-Development#readme"
   },
-  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+  "footer": "Read-only local console · synthetic/demo data only",
+  "domain": "Research & Simulation",
+  "accent": "#d0a8ff",
+  "use_cases": [
+    "Run beamforming/NAS experiments on simulated wireless channels.",
+    "Compare learned models against MMSE/classical baselines.",
+    "Visualize beam patterns and training/search behavior."
+  ],
+  "quick_start": "make -f Makefile.halobeamgnnNet",
+  "models": []
 }
